@@ -1,0 +1,126 @@
+:root {
+  /* Fonts */
+  --font-title: 'Fraunces', Georgia, serif;
+  --font-body:  'Inter', system-ui, sans-serif;
+  --ink:   #23201b;   
+  --paper: #faf6ef;   
+  --teal:        #147d6f;   
+  --teal-hover:  #0e6055;
+  --clay:        #d9673a;   
+  --clay-hover:  #b9501f;
+  --shadow-header: 0 2px 12px rgba(35, 32, 27, 0.08);
+  --shadow-card:  0 4px 16px rgba(35, 32, 27, 0.10);
+  --shadow-button: 0 2px 6px  rgba(35, 32, 27, 0.15);
+}
+
+/*GLOBAL STYLING*/
+
+h1, h2 {
+    font-family: var(--font-title);
+}
+
+body {
+    font-family: var(--font-body);
+    margin:0;
+    padding: 0;
+    color: var(--ink);
+    background-color: var(--paper);
+}
+
+/* HEADER STYLING */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding:0px 30px;
+    position: sticky;   
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 12px rgba(35, 32, 27, 0.08);
+}
+
+.header h1 {
+    color: var(--teal);
+}
+
+.header-buttons {
+    display: flex;
+    gap:50px;
+}
+
+.header-button {
+    font-size: 1.1em;
+    background-color: transparent;
+    border:none;
+}
+
+.header-button:hover {
+    color:var(--teal);
+    transform: scale(1.2);
+}
+
+.header-button:active {
+    color: var(--ink);
+    transform: scale(1);
+}
+
+/* SEARCH BAR COMPONENT STYLING*/
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #fffdf9;
+  border: 1px solid rgba(35, 32, 27, 0.15);   
+  border-radius: 999px;                         
+  overflow: hidden;                             
+  box-shadow: var(--shadow-button);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* focus ring on the WHOLE pill when the input inside is focused */
+.search-box:focus-within {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 125, 111, 0.15);
+}
+
+.search {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.search::placeholder {
+  color: rgba(35, 32, 27, 0.45);
+}
+
+.search-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  background: var(--teal);
+  color: var(--paper);          
+  padding: 0 0.9rem;
+  align-self: stretch;          
+  transition: background 0.15s ease;
+}
+
+.search-button:hover {
+  background: var(--teal-hover);
+}
+
+
+/* HOME LAYOUT STYLING */
+
+.home-card {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap:30px;
+}
