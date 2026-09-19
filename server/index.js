@@ -45,15 +45,19 @@ app.get("/api/books", (req,res)=> {
                 }
             });
     }
-});
+}); 
 
 //CALL WHEN SOMEONE SEARCHES
 app.get("/api/search", async (req, res) => {
   try {
     const title = encodeURIComponent(req.query.title);
     const response = await axios.get(bookUrl + "?title=" + title);
-    console.log(response.data);
     res.json(response.data);
+    console.log(response.data.docs[0]);
   } catch (error) { res.status(500).json({ error: "Something went wrong" }); }
 });
 
+
+app.listen(PORT, () => { 
+    console.log(`Server is running on port ${PORT}`);
+});
