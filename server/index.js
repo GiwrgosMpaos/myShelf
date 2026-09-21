@@ -13,7 +13,9 @@ app.use(express.json());
 
 const bookUrl = "https://openlibrary.org/search.json";
 const coverUrl = "https://covers.openlibrary.org/b/id/";
-const sizeUrl =  "-M.jpg";
+const bookDescription = "https://openlibrary.org";
+const sizeUrl =  "-L.jpg";
+const descUrl = ".json";
 
 const db = new Client({
     user:process.env.DB_USER,
@@ -23,7 +25,7 @@ const db = new Client({
     port:process.env.DB_PORT,
     //ssl: {rejectUnauthorized: false}
 });
-//db.connect();
+db.connect();
 
 //CALL TO GET ALL BOOKS
 app.get("/api/books", (req,res)=> { 
@@ -51,10 +53,23 @@ app.get("/api/books", (req,res)=> {
 app.get("/api/search", async (req, res) => {
   try {
     const title = encodeURIComponent(req.query.title);
-    const response = await axios.get(bookUrl + "?title=" + title);
-    res.json(response.data);
-    console.log(response.data.docs[0]);
-  } catch (error) { res.status(500).json({ error: "Something went wrong" }); }
+    const searchRes = await axios.get(bookUrl + "?title=" + title);
+    if (searchRes.data.docs.length >= 1) {
+        const book = searchRes.data.docs[0];
+        const worksRes = await axios.get(bookDescription + book.key + descUrl);
+        if (typeof worksRes.data.description === 'string') {
+            res.json({ book: book, description: worksRes.data.description});
+        } else if (typeof worksRes.data.description === 'object') {
+            res.json({ book: book, description: worksRes.data.description.value});
+        } else {
+            res.json({ book: book, description: "No description available" });
+        }
+    } else {
+        res.json({ book: null });
+    }
+  } catch (error) {
+    res.status(500).json({ error: "Something went wrong" });
+  }
 });
 
 
