@@ -39,13 +39,13 @@ function Result(props) {
         <Header/>
         <div className="result-card">
             <img className="result-img" src={"https://covers.openlibrary.org/b/id/" + bookResult.cover_i + "-L.jpg"}/>
-            <div className="result-card-l">
+            <div className="result-card-text">
                 <h2 className="result-title">{bookResult.title}</h2>
                 <p className="result-description">
                     {bookDescription}
                 </p>
                 <div className="result-info">
-                    <h3 className="result-author">{bookResult.author_name?.[0]}</h3>
+                    <h3 className="result-author">{bookResult.author_name?.[0]},</h3>
                     <h3 className="result-year">{bookResult.first_publish_year}</h3>
                 </div>
             </div>

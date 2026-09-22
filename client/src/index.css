@@ -34,7 +34,8 @@ body {
     justify-content: space-between;
     align-items: center;
     padding:0px 30px;
-    position: sticky;   
+    position: sticky;
+    background-color: var(--paper);
     top: 0;
     z-index: 10;
     box-shadow: 0 2px 12px rgba(35, 32, 27, 0.08);
@@ -123,4 +124,50 @@ body {
     display: flex;
     flex-direction: column;
     gap:30px;
+}
+
+
+/* RESULT LAYOUT STYLING */
+
+.result-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  gap: 40px;
+}
+
+.result-info {
+  display: flex;
+  gap: 30px;
+}
+
+.result-img {
+  width: 300px;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+}
+
+.result-description {
+  color: var(--ink);
+  text-align: justify;
+}
+
+.result-text {
+  height:400px;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: space-between;
+}
+.result-title {
+  font-size: 3em;
+  color: var(--ink);
+}
+
+.result-title {
+  margin: 0;
 }
