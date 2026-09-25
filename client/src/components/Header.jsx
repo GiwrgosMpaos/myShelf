@@ -6,7 +6,7 @@ function Header() {
     const navigate = useNavigate();
 
     function handleClick(r) {
-        console.log("/" + r);
+        navigate("/" + r);
     }
 
     function handleSearch(title) {
@@ -15,7 +15,7 @@ function Header() {
 
     return (
         <div className="header">
-            <h1 className="header-title">MyShelf</h1>
+            <h1 className="header-title" onClick={handleClick('')} >MyShelf</h1>
             <div className="header-buttons">
                 <button className="header-button home-button" onClick={handleClick("")}>
                     Home

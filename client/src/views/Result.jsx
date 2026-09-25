@@ -30,6 +30,12 @@ function Result(props) {
     [title]);
 
 
+    function handleWantAdd() { setWantAdd(prValue => !prValue) }
+
+    function handlePost() {
+        
+    }
+
     if (!bookResult) {
         return <p>Loading…</p>;
     }
@@ -39,6 +45,25 @@ function Result(props) {
         <Header/>
         <div className="result-card">
             <img className="result-img" src={"https://covers.openlibrary.org/b/id/" + bookResult.cover_i + "-L.jpg"}/>
+            {(wantAdd) ? (
+            <div>
+            <div className="result-card-text">
+                <h2 className="result-title">{bookResult.title}</h2>
+                <label for="result-preview" className="resprev-label">Enter Your Preview:</label>
+                <textarea className="result-preview">
+                    
+                </textarea>
+                <div className="result-info">
+                    <h3 className="result-author">{bookResult.author_name?.[0]},</h3>
+                    <h3 className="result-year">{bookResult.first_publish_year}</h3>
+                </div>
+            </div>
+                <div className="result-want-buttons">
+                    <button className="result-add-button" onClick={handleWantAdd}>Return</button>
+                    <button className="result-add-button" onClick={handlePost}>Add to my Shelf</button>
+                </div>    
+            </div>
+            ):(<div>
             <div className="result-card-text">
                 <h2 className="result-title">{bookResult.title}</h2>
                 <p className="result-description">
@@ -49,6 +74,9 @@ function Result(props) {
                     <h3 className="result-year">{bookResult.first_publish_year}</h3>
                 </div>
             </div>
+            <button className="result-add-button" onClick={handleWantAdd}>Add to my Shelf</button>
+            </div>
+            )}
         </div>
     </div>
 );

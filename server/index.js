@@ -25,7 +25,7 @@ const db = new Client({
     port:process.env.DB_PORT,
     //ssl: {rejectUnauthorized: false}
 });
-//db.connect();
+db.connect();
 
 //CALL TO GET ALL BOOKS
 app.get("/api/books", (req,res)=> { 
