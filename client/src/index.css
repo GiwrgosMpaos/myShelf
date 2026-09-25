@@ -43,6 +43,7 @@ body {
 
 .header h1 {
     color: var(--teal);
+    cursor: pointer;
 }
 
 .header-buttons {
@@ -135,6 +136,8 @@ body {
   align-items: center;
   padding: 40px;
   gap: 40px;
+  width: 100%;
+  max-width: 1200px;
 }
 
 .result-info {
@@ -153,21 +156,18 @@ body {
 .result-description {
   color: var(--ink);
   text-align: justify;
+  padding: 0px;
 }
 
-.result-text {
-  height:400px;
-  padding: 0px;
+.result-card-text {
+  height: 400px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: space-between;
+  justify-content: space-evenly;
 }
+
 .result-title {
   font-size: 3em;
   color: var(--ink);
-}
-
-.result-title {
   margin: 0;
 }

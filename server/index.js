@@ -72,6 +72,17 @@ app.get("/api/search", async (req, res) => {
   }
 });
 
+//CALL TO GET ALL TAGS
+app.get("/api/tags", (req,res)=> { 
+    db.query("SELECT tag_name FROM tags", (err,result) => {
+        if (err) {
+            return res.status(500).json({ error: "Server Error" });
+        } else {
+            return res.json(result.rows);
+        }
+    });
+});
+
 
 app.listen(PORT, () => { 
     console.log(`Server is running on port ${PORT}`);
