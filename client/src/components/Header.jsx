@@ -15,15 +15,17 @@ function Header() {
 
     return (
         <div className="header">
-            <h1 className="header-title">MyShelf</h1>
+            <h1 className="header-title" onClick={()=>handleClick("")}>
+                MyShelf
+            </h1>
             <div className="header-buttons">
-                <button className="header-button home-button" onClick={handleClick("")}>
+                <button className="header-button home-button" onClick={()=>handleClick("")}>
                     Home
                 </button>
-                <button className="header-button cat-button" onClick={handleClick("tags")}>
+                <button className="header-button cat-button" onClick={()=>handleClick("tags")}>
                     Tags
                 </button>
-                <button className="header-button con-button" onClick={handleClick("lists")}>
+                <button className="header-button con-button" onClick={()=>handleClick("lists")}>
                     Lists
                 </button>
             </div>
