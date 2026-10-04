@@ -29,7 +29,7 @@ db.connect();
 
 //CALL TO GET ALL BOOKS
 app.get("/api/books", (req,res)=> { 
-    const {condition} = req.query;
+    const {status} = req.query;
     if (condition === undefined || condition === "") { //IF THERE IS NOT CONDITION
         db.query("SELECT * FROM books", (err,result) => {
             if (err) {
@@ -39,7 +39,7 @@ app.get("/api/books", (req,res)=> {
             }
         });
     } else { //FILTERING THE BOOKS
-        db.query("SELECT * FROM books WHERE condition = $1", [condition], (err,result) => {
+        db.query("SELECT * FROM books WHERE status = $1", [status], (err,result) => {
                 if (err) {
                     return res.status(500).json({ error: "Server Error" });
                 } else {
@@ -57,6 +57,7 @@ app.get("/api/search", async (req, res) => {
     if (searchRes.data.docs.length >= 1) {
         const book = searchRes.data.docs[0];
         const worksRes = await axios.get(bookDescription + book.key + descUrl);
+        console.log(worksRes.data);
         if (typeof worksRes.data.description === 'string') {
             res.json({ book: book, description: worksRes.data.description});
         } else if (typeof worksRes.data.description === 'object') {
