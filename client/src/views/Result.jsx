@@ -19,12 +19,17 @@ function Result() {
         total_pages: 0,
         pages_read: 0
     });
-    const [bookInfo,setBookInfo] = useState({
+    const [completeBook,setCompleteBook] = useState({
         title:title,
         cover_url: "",
         description: "",
         author_name: "",
         year_released: 0,
+        status: "UNREAD",
+        preview: "",
+        rating: "",
+        total_pages: 0,
+        pages_read: 0
     });
 
     // Constants about getting info back from the user
@@ -82,11 +87,22 @@ function Result() {
     };
 
     // FUNCTION TO HANDLE SUBMIT
-    function handleSubmit(e) {
-        e.preventDefault();
-        
-        console.log(bookInfo);
+function handleSubmit(e) {
+    e.preventDefault();
+
+    const completeBook = {
+        title: bookResult.title,
+        cover_url: "https://covers.openlibrary.org/b/id/" + bookResult.cover_i + "-L.jpg",
+        description: bookDescription,
+        author_name: bookResult.author_name?.[0],
+        year_released: bookResult.first_publish_year,
+        ...inputInfo,          // status, preview, rating, total_pages, pages_read
+        tags: user_tags,
     };
+
+    console.log(completeBook);   // logs the REAL thing, immediately — it's a normal variable
+    // later: POST completeBook to the backend
+}
 
     return (<div className="page">
     <Header/>
