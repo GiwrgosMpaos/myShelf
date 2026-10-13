@@ -19,18 +19,6 @@ function Result() {
         total_pages: 0,
         pages_read: 0
     });
-    const [completeBook,setCompleteBook] = useState({
-        title:title,
-        cover_url: "",
-        description: "",
-        author_name: "",
-        year_released: 0,
-        status: "UNREAD",
-        preview: "",
-        rating: "",
-        total_pages: 0,
-        pages_read: 0
-    });
 
     // Constants about getting info back from the user
     const [wantAdd, setWantAdd] = useState(false);
@@ -63,6 +51,7 @@ function Result() {
     fetch("http://localhost:3000/api/tags")
             .then((res) => res.json())
             .then((data) => {
+                console.log("tags:", data);
                 setTags(data);
             })
             .catch((err) => console.log(err));
@@ -76,7 +65,7 @@ function Result() {
         return <p>Loading…</p>;
     }
 
-        // FUNCTION TO HANDLE INPUT CHANGE
+    // FUNCTION TO HANDLE INPUT CHANGE
     function handleChange(e) {
         const { name, value } = e.target;
         if (name == "tags") {return;}
@@ -85,6 +74,11 @@ function Result() {
             [name]: value,
         }));
     };
+
+    function handleTagChange(e) {
+        const selected = Array.from(e.target.selectedOptions).map((o) => o.value);
+        setUserTags(selected);
+    }
 
     // FUNCTION TO HANDLE SUBMIT
 function handleSubmit(e) {
@@ -122,19 +116,36 @@ function handleSubmit(e) {
                 <textarea className="result-add-notes" name="preview" id="result-add-notes" rows="4" cols="50" onChange={handleChange}>
 
                 </textarea>
-                <label className="result-add-label" htmlFor="result-add-tags">Select tags:</label>
-                <select className="result-add-select" name="tags" id="result-add-tags" multiple onChange={handleChange}>
-                    {tags.map((tag) => (
-                        <option key={tag.id} value={tag.id}>{tag.name}</option>
+                <label className="result-add-label">Select tags:</label>
+                <div className="tag-pills">
+                    {tags.filter((tag) => !user_tags.includes(tag.id)).map((tag) => (
+                        <span key={tag.id} className="tag-pill" 
+                        style={{ backgroundColor: tag.color }}
+                        onClick={() => setUserTags((prev) => [...prev, tag.id])}
+                        > {tag.tag_name}
+                        </span>
                     ))}
-                </select>
+                    </div>
+                    {user_tags.length > 0 && (
+                        <div className="selected-pills">
+                            {user_tags.map((id) => {
+                                const tag = tags.find((t) => t.id === id);
+                                return (
+                                <span key={id} className="selected-pill"
+                                onClick={() => setUserTags((prev) => prev.filter((tId) => tId !== id))}
+                                > {tag?.tag_name} ✕
+                                </span>
+                                );
+                            })}
+                        </div>
+                    )}
                 <label className="result-add-label" htmlFor="result-add-rating">Add your Rating:</label>
                 <input className="result-add-input" name="rating" type="number" id="result-add-rating" min="1" max="10" onChange={handleChange}/>
                 <label className="result-add-label" htmlFor="result-add-pages">Total Pages</label>
                 <input className="result-add-input" type="number" name="total_pages" id="result-add-pages" min="1" placeholder={bookResult.number_of_pages} onChange={handleChange}/>
                 <div className="result-want-add-buttons">
-                <button className="result-add-button" onClick={handleSubmit}>Add on MyShelf</button>
-                <button className="result-return-button" onClick={handleWantAdd}>Go Back</button>
+                <button className="result-add-button" type="submit">Add on MyShelf</button>
+                <button className="tag-return-button" type="button" onClick={handleWantAdd}>Go Back</button>
                 </div>
             </form> : 
             <div className="result-card-text">

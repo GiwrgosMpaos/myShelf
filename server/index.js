@@ -25,7 +25,7 @@ const db = new Client({
     port:process.env.DB_PORT,
     //ssl: {rejectUnauthorized: false}
 });
-//db.connect();
+db.connect();
 
 //CALL TO GET ALL BOOKS
 app.get("/api/books", (req,res)=> { 
@@ -75,13 +75,34 @@ app.get("/api/search", async (req, res) => {
 
 //CALL TO GET ALL TAGS
 app.get("/api/tags", (req,res)=> { 
-    db.query("SELECT tag_name FROM tags", (err,result) => {
+    db.query("SELECT * FROM tags", (err,result) => {
         if (err) {
             return res.status(500).json({ error: "Server Error" });
         } else {
             return res.json(result.rows);
         }
     });
+});
+
+//CALL TO POST TAG
+app.post("/api/tags", async (req,res) => {
+    try {
+        const {title, color} = req.body;
+        await db.query(
+        "INSERT INTO tags (tag_name, color) VALUES ($1, $2) RETURNING *",
+        [title, color]);
+        res.status(201).json({message: "Added"});
+    } catch (e) {
+        res.status(500).json({error: "Server Error"});
+    }
+});
+
+// DELETE TAG
+app.delete("/api/tags/:id", async (req, res) => {
+  try {
+    await db.query("DELETE FROM tags WHERE id = $1", [req.params.id]);
+    res.json({ message: "Deleted" });
+  } catch (e) { res.status(500).json({ error: "Server error" }); }
 });
 
 

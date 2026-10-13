@@ -249,9 +249,65 @@ body {
   box-shadow: 0 0 0 3px rgba(20, 125, 111, 0.15);
 }
 
-.result-add-notes { resize: vertical; min-height: 80px; }
+.result-add-notes {
+  resize: vertical;
+  min-height: 80px;
+}
 
+/* TAG PILLS — available (click to add) */
+.tag-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
 
+.tag-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s ease, filter 0.1s ease;
+}
+
+.tag-pill:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* SELECTED TAGS — gray chips (click to remove) */
+.selected-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(35, 32, 27, 0.12);
+}
+
+.selected-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(35, 32, 27, 0.08);
+  color: rgba(35, 32, 27, 0.7);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.selected-pill:hover {
+  background-color: rgba(196, 69, 54, 0.12);   /* subtle red tint — "remove" */
+  color: #c44536;
+}
+
+/* BUTTONS */
 .result-want-add-buttons {
   display: flex;
   gap: 12px;
@@ -270,7 +326,230 @@ body {
   cursor: pointer;
   transition: border-color 0.15s ease, color 0.15s ease;
 }
+
 .result-return-button:hover {
   border-color: var(--teal);
   color: var(--teal);
+}
+
+
+/* TAG LIST STYLING */
+.page {
+  min-height: 100vh;
+  background-color: #f7f6f3;
+  font-family: "Inter", -apple-system, sans-serif;
+  color: #2b2b2b;
+}
+
+.tag-list {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 40px;
+}
+
+.tags-title {
+  font-size: 2.2em;
+  font-weight: 700;
+  margin: 0 0 32px 0;
+}
+
+/* GRID OF TAGS — packed to the LEFT, fixed-width cells */
+.tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: flex-start;
+}
+
+/* TAG CARD — whole card is the tag color, tighter padding */
+.tag-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 18px;
+  padding: 16px 22px;
+  min-height: 90px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tag-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+.tag-card span {
+  flex: 1;
+  min-width: 0;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.8em;            /* bigger name */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* DELETE ICON — white by default, bigger */
+.tag-delete-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  margin-left: 12px;
+  border-radius: 8px;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tag-delete-button svg {
+  font-size: 1.8rem;           /* bigger icon */
+}
+
+.tag-delete-button:hover {
+  background-color: rgba(0, 0, 0, 0.18);
+}
+
+/* ADD CARD — sits in the grid beside tags */
+.tag-add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  border: 2px dashed #c9c5bd;
+  border-radius: 18px;
+  color: #777;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tag-card,
+.tag-add-card {
+  width: 300px;
+  flex-shrink: 0;
+}
+
+.tag-add-card:hover {
+  border-color: #147d6f;
+  color: #147d6f;
+  background-color: #f0f7f5;
+}
+
+/* TAG ADD / RETURN BUTTONS (in the form) */
+.tag-add-button,
+.tag-return-button {
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 1.05em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.tag-add-button {
+  background-color: #147d6f;
+  color: #ffffff;
+}
+
+.tag-return-button {
+  background-color: #ece9e4;
+  color: #555;
+}
+
+.tag-add-button:hover,
+.tag-return-button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+
+/* TAG ADD FORM */
+.new-tag-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  max-width: 460px;
+}
+
+.tag-add-label {
+  font-weight: 600;
+  font-size: 0.9em;
+  color: #555;
+}
+
+.tag-add-input {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 1em;
+  outline: none;
+  background-color: #fafafa;
+  transition: border-color 0.15s ease;
+}
+
+.tag-add-input:focus {
+  border-color: #147d6f;
+}
+
+.tag-add-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* CUSTOM COLOR PICKER */
+.color-picker {
+  position: relative;
+}
+
+.color-selected {
+  height: 48px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.color-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.color-swatch {
+  height: 44px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.color-swatch:hover {
+  transform: scale(1.08);
+  border-color: #333;
 }
