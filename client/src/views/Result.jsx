@@ -1,11 +1,13 @@
 import { useSearchParams } from "react-router-dom";
 import {useEffect, useState} from 'react';
 import Header from "../components/Header";
+import { useNavigate } from "react-router-dom";
 
 function Result() {
     // Constants to find the book
     const [searchParams] = useSearchParams();
     const title = searchParams.get("title");
+    const navigate = useNavigate();
 
     // Contstants to render information to the user
     const [bookResult, setBookResult] = useState(null);
@@ -83,7 +85,6 @@ function Result() {
     // FUNCTION TO HANDLE SUBMIT
 function handleSubmit(e) {
     e.preventDefault();
-
     const completeBook = {
         title: bookResult.title,
         cover_url: "https://covers.openlibrary.org/b/id/" + bookResult.cover_i + "-L.jpg",
@@ -91,8 +92,31 @@ function handleSubmit(e) {
         author_name: bookResult.author_name?.[0],
         year_released: bookResult.first_publish_year,
         ...inputInfo,          // status, preview, rating, total_pages, pages_read
-        tags: user_tags,
+        tags: user_tags
     };
+
+    fetch("http://localhost:3000/api/books", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(completeBook)
+        })
+        .then((res)=> res.json())
+        .then(() => {
+            setWantAdd(false);
+            setBookDescription(null);
+            setInputInfo({
+                status: "UNREAD",
+                preview: "",
+                rating: "",
+                total_pages: 0,
+                pages_read: 0
+            })
+            setWantAdd(false);
+            setUserTags([]);
+            setInputInfo({ status: "UNREAD", preview: "", rating: "", total_pages: 0, pages_read: 0 });
+            navigate("/");
+        })
+        .catch((err)=> console.log(err));
 
     console.log(completeBook);   // logs the REAL thing, immediately — it's a normal variable
     // later: POST completeBook to the backend

@@ -32,36 +32,22 @@ function BookList(props) {
             <h2 className="shelf-title">{
             (props.con === "READING" ) ? ("Currently Reading") : ((props.con === "READ") ? ("Finished") : ("Unread"))
             }</h2>
-            {
-            (props.con === "READING" ) ? 
-            readingBooks.map((b) => {
-                return(<Book
-                key={b.id}
-                id={b.id}
-                title={b.title}
-                cover={b.cover}
-                />)
-            })
-            : ((props.con === "READ") ?
-            finishedBooks.map((b) => {
-                return (<Book
-                key={b.id}
-                id={b.id}
-                title={b.title}
-                cover={b.cover}
-                /> )
-            })
-            :
-            unreadBooks.map((b) => {
-                return (<Book
-                key={b.id}
-                id={b.id}
-                title={b.title}
-                cover={b.cover}
-                />)
-            })
-            )
-            }
+            <div className="book-shelf">
+                {(props.con === "READING" ) ? 
+                    readingBooks.map((b) => {
+                    return(<Book key={b.id} id={b.id}
+                    title={b.title} cover={b.cover_url}/>)
+                }) : ((props.con === "READ") ?
+                    finishedBooks.map((b) => {
+                    return (<Book key={b.id} id={b.id}
+                    title={b.title} cover={b.cover_url}/>)
+                }) :
+                    unreadBooks.map((b) => {
+                    return (<Book key={b.id} id={b.id}
+                    title={b.title} cover={b.cover_url}/>)
+                })
+            )}
+            </div>
         </div>
     );
 }

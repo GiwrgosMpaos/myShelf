@@ -132,6 +132,36 @@ body {
     gap:30px;
 }
 
+.book-shelf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+/* BOOK - LIST IN HOME STYLING */
+
+.small-book-image {
+  box-shadow: var(--shadow-card);
+  height: 150px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.small-book-card {
+  width: min-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  text-align: center;
+  gap:0px;
+}
+
+.smalll-book-title {
+  font-size: 20px;
+  margin: 0;
+  margin-top: 8px;
+}
+
 
 /* RESULT LAYOUT STYLING */
 

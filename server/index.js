@@ -30,7 +30,7 @@ db.connect();
 //CALL TO GET ALL BOOKS
 app.get("/api/books", (req,res)=> { 
     const {status} = req.query;
-    if (condition === undefined || condition === "") { //IF THERE IS NOT CONDITION
+    if (status === undefined || status === "") { //IF THERE IS NOT CONDITION
         db.query("SELECT * FROM books", (err,result) => {
             if (err) {
                 return res.status(500).json({ error: "Server Error" });
@@ -71,6 +71,27 @@ app.get("/api/search", async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: "Something went wrong" });
   }
+});
+
+//CALL TO POST BOOK
+app.post("/api/books", async (req,res) => {
+    try {
+        const {title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read, tags} = req.body;
+        const result = await db.query(
+        "INSERT INTO books (title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id",
+        [title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read ]);
+        const newBookId = result.rows[0].id;
+        for (const tagId of tags) {            
+            await db.query(
+                "INSERT INTO tag_book (book_id, tag_id) VALUES ($1, $2)",
+                [newBookId, tagId]
+            );
+        }
+        res.status(201).json({message: "Book Added"});
+    } catch (e) {
+        res.status(500).json({error: "Server Error"});
+        console.log(e)
+    }
 });
 
 //CALL TO GET ALL TAGS
