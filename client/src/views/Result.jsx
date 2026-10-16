@@ -77,11 +77,6 @@ function Result() {
         }));
     };
 
-    function handleTagChange(e) {
-        const selected = Array.from(e.target.selectedOptions).map((o) => o.value);
-        setUserTags(selected);
-    }
-
     // FUNCTION TO HANDLE SUBMIT
 function handleSubmit(e) {
     e.preventDefault();

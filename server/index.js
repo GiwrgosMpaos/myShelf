@@ -94,6 +94,23 @@ app.post("/api/books", async (req,res) => {
     }
 });
 
+// CALL TO VIEW BOOK
+app.get("/api/book/:id", async (req, res) => {
+  try {
+    const result = await db.query("SELECT * FROM books WHERE id = $1", [req.params.id]);
+    res.json(result.rows[0]);
+  } catch (e) { res.status(500).json({ error: "Server error" }); }
+});
+
+//CALL TO DELETE BOOK
+app.delete("/api/book/:id", async (req, res) => {
+  try {
+    await db.query("DELETE FROM books WHERE id = $1", [req.params.id]);
+    res.json({ message: "Deleted" });
+  } catch (e) { res.status(500).json({ error: "Server error" }); }
+});
+
+
 //CALL TO GET ALL TAGS
 app.get("/api/tags", (req,res)=> { 
     db.query("SELECT * FROM tags", (err,result) => {

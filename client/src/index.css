@@ -145,6 +145,9 @@ body {
   height: 150px;
   border-radius: 8px;
   overflow: hidden;
+  cursor: pointer;                              /* signals "clickable" */
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: block;
 }
 
 .small-book-card {
@@ -156,10 +159,14 @@ body {
   gap:0px;
 }
 
-.smalll-book-title {
-  font-size: 20px;
-  margin: 0;
-  margin-top: 8px;
+.small-book-image:hover {
+  transform: translateY(-6px) scale(1.03);      /* lifts and grows slightly */
+  box-shadow: 0 10px 24px rgba(35, 32, 27, 0.18); /* deeper shadow = "floating" */
+}
+
+.small-book-image:active {
+  transform: translateY(-2px) scale(1.00);       /* presses back down on click */
+  box-shadow: 0 4px 12px rgba(35, 32, 27, 0.15);
 }
 
 
@@ -582,4 +589,166 @@ body {
 .color-swatch:hover {
   transform: scale(1.08);
   border-color: #333;
+}
+
+/* BOOK VIEW PAGE */
+
+.book-content {
+  flex: 1;
+  max-width: 1000px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.book-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.book-cover {
+  width: 260px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  flex-shrink: 0;
+}
+
+.book-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-title {
+  font-size: 2.4em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.1;
+}
+
+.book-description {
+  color: var(--ink);
+  line-height: 1.7;
+  text-align: justify;
+  margin: 0;
+}
+
+.book-extra-details {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.book-extra-details h3 {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.book-extra-details .result-author { color: var(--ink); }
+.book-extra-details .result-year   { color: var(--teal); font-family: var(--font-body); }
+
+/* BOTTOM: user's reading data */
+.book-bottom {
+  background: #fffdf9;
+  border: 1px solid rgba(35, 32, 27, 0.1);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.book-preview {
+  color: var(--ink);
+  line-height: 1.7;
+  margin: 0;
+  font-style: italic;
+}
+
+.book-user-details {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.book-user-details h3 {
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.95em;
+  font-family: var(--font-body);
+  font-weight: 500;
+  background: var(--paper);
+  border: 1px solid rgba(35, 32, 27, 0.12);
+  color: var(--ink);
+}
+
+.book-status { background: var(--teal) !important; color: var(--paper) !important; border: none !important; }
+.reading-pages { background: var(--clay) !important; color: var(--paper) !important; border: none !important; }
+
+/* BUTTONS */
+.book-buttons {
+  display: flex;
+  gap: 14px;
+}
+
+.edit-button {
+  background: var(--teal);
+  color: var(--paper);
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.edit-button:hover  { background: var(--teal-hover); }
+.edit-button:active { transform: scale(0.97); }
+
+.delete-button {
+  background: transparent;
+  color: var(--clay);
+  border: 1px solid var(--clay);
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.delete-button:hover { background: var(--clay); color: var(--paper); }
+
+.book-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 48px;
+}
+
+.book-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 400px;          /* roughly the cover's height */
+}
+
+.book-description {
+  color: var(--ink);
+  line-height: 1.7;
+  text-align: justify;
+  margin: 0;
+  overflow-y: auto;           /* long descriptions scroll inside */
+  flex: 1;                    /* takes the space, pushing author to the bottom */
+  padding-right: 8px;         /* so scrollbar doesn't overlap text */
 }

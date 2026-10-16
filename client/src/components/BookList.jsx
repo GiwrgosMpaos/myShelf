@@ -35,16 +35,13 @@ function BookList(props) {
             <div className="book-shelf">
                 {(props.con === "READING" ) ? 
                     readingBooks.map((b) => {
-                    return(<Book key={b.id} id={b.id}
-                    title={b.title} cover={b.cover_url}/>)
+                    return(<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 }) : ((props.con === "READ") ?
                     finishedBooks.map((b) => {
-                    return (<Book key={b.id} id={b.id}
-                    title={b.title} cover={b.cover_url}/>)
+                    return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 }) :
                     unreadBooks.map((b) => {
-                    return (<Book key={b.id} id={b.id}
-                    title={b.title} cover={b.cover_url}/>)
+                    return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 })
             )}
             </div>
