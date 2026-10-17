@@ -7,6 +7,9 @@ function BookView() {
     const { id } = useParams();
     const [book,setBook] = useState(null);
     const navigate = useNavigate();
+    const [pages,setPages] = useState(null);
+    const [wantUpdate,setWantUpdate] = useState(false);
+    const [bookTags,setBookTags] = useState([]);
 
     useEffect(() => {
         if (!id) {
@@ -15,7 +18,9 @@ function BookView() {
         fetch("http://localhost:3000/api/book/" + id)
             .then((res) => res.json())
             .then((data) => {
-                    setBook(data);
+                    setBook(data.book);
+                    setPages(data.book.pages_read);
+                    setBookTags(data.tags);
                 })
             .catch((err) => console.log(err));
         };
@@ -24,12 +29,31 @@ function BookView() {
 
     if (!book) { return <p>Loading…</p>; }
 
+
+    function handleProgress(e) {
+        e.preventDefault();
+        fetch("http://localhost:3000/api/book/" + id, {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(pages)
+        })
+        .then((res)=> res.json())
+        .then(() => {
+            return fetch("http://localhost:3000/api/book/" + id).then(r => r.json()).then(setPages);
+        })
+        .catch((err)=> console.log(err));    
+    }
+
     function handleDelete(id) {
         fetch("http://localhost:3000/api/book/" + id, 
             { method: "DELETE" }).then(() => {
                 navigate("/");
             }
         ).catch((err) => console.log(err));;
+    }
+
+    function handleUpdate() {
+        setWantUpdate(prUpdate => !prUpdate);
     }
 
     return (<div className="page">
@@ -58,7 +82,21 @@ function BookView() {
                     ) : ((book.status == "UNREAD") ? (
                         <h3 className="book-pages">{book.total_pages}</h3>
                     ) : (
-                        <h3 className="book-pages reading-pages">{book.pages_read} / {book.total_pages}</h3>
+                        (wantUpdate) ? (
+                            <div className="progress-editor">
+                                <div className="progress-pill">
+                                    <button type="button" onClick={() => setPages(p => Math.max(0, p - 1))}>−</button>
+                                    <span className="book-pages reading-pages">{pages} / {book.total_pages}</span>
+                                    <button type="button" onClick={() => setPages(p => Math.min(book.total_pages, p + 1))}>+</button>
+                                </div>
+                                <button type="button" className="save-progress-button" onClick={handleProgress}>Save Progress</button>
+                            </div>
+                        ) : (
+                            <h3 className="book-pages reading-pages" onClick={handleUpdate}>{pages} / {book.total_pages}</h3>
+                        )
+                    ))}
+                    {bookTags.map((bt)=>(
+                        <h3 key={bt.id} className="book-tag" style={{backgroundColor: bt.color}}>{bt.tag_name.toUpperCase()}</h3>
                     ))}
                 </div>
             </div>

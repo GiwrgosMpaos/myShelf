@@ -98,7 +98,14 @@ app.post("/api/books", async (req,res) => {
 app.get("/api/book/:id", async (req, res) => {
   try {
     const result = await db.query("SELECT * FROM books WHERE id = $1", [req.params.id]);
-    res.json(result.rows[0]);
+    const tagsResult = await db.query(
+    `SELECT tags.id, tags.tag_name, tags.color
+     FROM tag_book
+     JOIN tags ON tag_book.tag_id = tags.id
+     WHERE tag_book.book_id = $1`,
+    [req.params.id]
+);
+    res.json({book: result.rows[0], tags: tagsResult.rows});
   } catch (e) { res.status(500).json({ error: "Server error" }); }
 });
 

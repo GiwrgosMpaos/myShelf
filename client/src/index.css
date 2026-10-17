@@ -752,3 +752,81 @@ body {
   flex: 1;                    /* takes the space, pushing author to the bottom */
   padding-right: 8px;         /* so scrollbar doesn't overlap text */
 }
+
+/* PROGRESS EDITOR — steppers + number as ONE pill */
+
+.progress-editor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* the pill wrapper holding [− number +] */
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--clay);
+  border-radius: 999px;
+  padding: 4px;
+  gap: 4px;
+}
+
+/* the − and + buttons, flush inside the pill */
+.progress-pill button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);   /* subtle lighter circle on the clay */
+  color: var(--paper);
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+.progress-pill button:hover  { background: rgba(255, 255, 255, 0.35); }
+.progress-pill button:active { transform: scale(0.9); }
+
+/* the number in the middle */
+.progress-pill .pages-count {
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95em;
+  min-width: 70px;
+  text-align: center;
+}
+
+/* Save Progress — separate teal pill next to it */
+.save-progress-button {
+  background: var(--teal);
+  color: var(--paper);
+  border: none;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.save-progress-button:hover { background: var(--teal-hover); }
+
+.book-user-details .book-tag {
+  color: var(--paper);
+}
+
+.book-tag {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.85em;
+  font-weight: 500;
+  color: var(--paper);
+  box-shadow: var(--shadow-button);
+}
