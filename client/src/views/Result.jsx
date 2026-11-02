@@ -64,7 +64,7 @@ function Result() {
 
     // ERROR MESSAGE
     if (!bookResult) {
-        return <p>Loading…</p>;
+        return <p className="loading-page">Loading…</p>;
     }
 
     // FUNCTION TO HANDLE INPUT CHANGE

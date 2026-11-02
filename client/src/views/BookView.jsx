@@ -41,6 +41,7 @@ function BookView() {
         .then(() => {
             return fetch("http://localhost:3000/api/book/" + id).then(r => r.json()).then(setPages);
         })
+        .then(setWantUpdate(false))
         .catch((err)=> console.log(err));    
     }
 
@@ -50,6 +51,10 @@ function BookView() {
                 navigate("/");
             }
         ).catch((err) => console.log(err));;
+    }
+
+    function handleEdit(id) {
+        navigate("/book/edit/" + id);
     }
 
     function handleUpdate() {
@@ -74,6 +79,9 @@ function BookView() {
             </div>
             <div className="book-bottom">
                 <p className="book-preview">{book.preview}</p>
+                {(book.status == "READING" && !wantUpdate) && 
+                <p className="book-warning">YOU CAN CLICK ON PAGES FOR A QUICK UPDATE</p>
+                }
                 <div className="book-user-details">
                     <h3 className="book-status">{book.status}</h3>
                     <h3 className="book-rating">{book.rating} / 10</h3>
@@ -85,9 +93,11 @@ function BookView() {
                         (wantUpdate) ? (
                             <div className="progress-editor">
                                 <div className="progress-pill">
+                                    <button type="button" onClick={() => setPages(p => Math.max(0, p - 10))}>−10</button>
                                     <button type="button" onClick={() => setPages(p => Math.max(0, p - 1))}>−</button>
                                     <span className="book-pages reading-pages">{pages} / {book.total_pages}</span>
                                     <button type="button" onClick={() => setPages(p => Math.min(book.total_pages, p + 1))}>+</button>
+                                    <button type="button" onClick={() => setPages(p => Math.min(book.total_pages, p + 10))}>+10</button>
                                 </div>
                                 <button type="button" className="save-progress-button" onClick={handleProgress}>Save Progress</button>
                             </div>
@@ -101,7 +111,7 @@ function BookView() {
                 </div>
             </div>
             <div className="book-buttons">
-                <button className="edit-button">Edit Book</button>
+                <button className="edit-button" onClick={()=> {handleEdit(book.id)}}>Edit Book</button>
                 <button className="delete-button" onClick={()=> { handleDelete(book.id)}}>Remove Book</button>
             </div>
         </div>
