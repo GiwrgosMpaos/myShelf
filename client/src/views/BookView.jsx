@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 
 function BookView() {
+    //Contants to render the book details
     const { id } = useParams();
     const [book,setBook] = useState(null);
     const navigate = useNavigate();
@@ -93,13 +94,14 @@ function BookView() {
                         (wantUpdate) ? (
                             <div className="progress-editor">
                                 <div className="progress-pill">
-                                    <button type="button" onClick={() => setPages(p => Math.max(0, p - 10))}>−10</button>
-                                    <button type="button" onClick={() => setPages(p => Math.max(0, p - 1))}>−</button>
+                                    <button type="button" className="progress-button" onClick={() => setPages(p => Math.max(0, p - 10))}>−10</button>
+                                    <button type="button" className="progress-button" onClick={() => setPages(p => Math.max(0, p - 1))}>−</button>
                                     <span className="book-pages reading-pages">{pages} / {book.total_pages}</span>
-                                    <button type="button" onClick={() => setPages(p => Math.min(book.total_pages, p + 1))}>+</button>
-                                    <button type="button" onClick={() => setPages(p => Math.min(book.total_pages, p + 10))}>+10</button>
+                                    <button type="button" className="progress-button" onClick={() => setPages(p => Math.min(book.total_pages, p + 1))}>+</button>
+                                    <button type="button" className="progress-button" onClick={() => setPages(p => Math.min(book.total_pages, p + 10))}>+10</button>
+                                    <button className="save-progress-button" onClick={handleProgress}>Save Progress</button>
                                 </div>
-                                <button type="button" className="save-progress-button" onClick={handleProgress}>Save Progress</button>
+                                
                             </div>
                         ) : (
                             <h3 className="book-pages reading-pages" onClick={handleUpdate}>{pages} / {book.total_pages}</h3>

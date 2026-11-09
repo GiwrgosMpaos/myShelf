@@ -370,14 +370,6 @@ body {
 }
 
 
-/* TAG LIST STYLING */
-.page {
-  min-height: 100vh;
-  background-color: #f7f6f3;
-  font-family: "Inter", -apple-system, sans-serif;
-  color: #2b2b2b;
-}
-
 .tag-list {
   max-width: 1200px;
   margin: 0 auto;
@@ -760,6 +752,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  width: max-content;
 }
 
 
@@ -772,7 +765,7 @@ body {
   gap: 4px;
 }
 
-.progress-pill button {
+.progress-pill .progress-button {
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -789,8 +782,8 @@ body {
   line-height: 1;
   transition: background 0.15s ease, transform 0.1s ease;
 }
-.progress-pill button:hover  { background: rgba(255, 255, 255, 0.35); }
-.progress-pill button:active { transform: scale(0.9); }
+.progress-pill .progress-button:hover  { background: rgba(255, 255, 255, 0.35); }
+.progress-pill .progress-button:active { transform: scale(0.9); }
 
 
 .progress-pill .pages-count {
@@ -803,7 +796,7 @@ body {
 }
 
 .save-progress-button {
-  background: var(--teal);
+  background: var(--ink);
   color: var(--paper);
   border: none;
   border-radius: 999px;
@@ -814,7 +807,7 @@ body {
   cursor: pointer;
   transition: background 0.15s ease;
 }
-.save-progress-button:hover { background: var(--teal-hover); }
+.save-progress-button:hover { background: #2f2e2c; }
 
 .book-user-details .book-tag {
   color: var(--paper);
@@ -841,4 +834,201 @@ body {
 
 .book-warning {
   color: var(--clay)
+}
+
+/* EDIT PAGE */
+
+.edit-block {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  box-sizing: border-box;
+}
+
+/* lines the book card up with the form below it */
+.edit-block .book-content {
+  padding: 48px 0 32px;
+}
+
+.edit-form {
+  background: #fffdf9;
+  border: 1px solid rgba(35, 32, 27, 0.1);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.edit-form-title {
+  font-size: 1.6em;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* one label + one control, stacked */
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* two short fields side by side */
+.form-row-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.edit-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(35, 32, 27, 0.65);
+}
+
+.edit-select,
+.edit-input,
+.edit-notes {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(35, 32, 27, 0.15);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.edit-select:focus,
+.edit-input:focus,
+.edit-notes:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 125, 111, 0.15);
+}
+
+.edit-select {
+  cursor: pointer;
+}
+
+.edit-notes {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* TAGS AREA */
+.edit-tags-box {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  background: var(--paper);
+  border: 1px solid rgba(35, 32, 27, 0.08);
+  border-radius: 12px;
+}
+
+.edit-tags-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.edit-sublabel {
+  margin: 0;
+  font-size: 0.8rem;
+  color: rgba(35, 32, 27, 0.55);
+}
+
+.edit-tags-box .tag-pills {
+  margin-top: 0;
+}
+
+/* available tags are faded = "optional" */
+.edit-tags-box .tag-pill {
+  opacity: 0.55;
+}
+
+.edit-tags-box .tag-pill:hover {
+  opacity: 1;
+}
+
+/* selected tags keep their colour + a small x badge */
+.edit-selected-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: var(--shadow-button);
+  transition: filter 0.1s ease, transform 0.1s ease;
+}
+
+.edit-selected-pill:hover {
+  filter: brightness(0.9);
+  transform: translateY(-1px);
+}
+
+.pill-x {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  font-size: 0.65rem;
+}
+
+.edit-empty-tags {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: rgba(35, 32, 27, 0.45);
+}
+
+/* BUTTON ROW */
+.edit-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(35, 32, 27, 0.1);
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .edit-block .book-top {
+    flex-direction: column;
+    align-items: center;
+  }
+  .edit-block .book-cover {
+    width: 200px;
+  }
+  .form-row-split {
+    grid-template-columns: 1fr;
+  }
+  .edit-form {
+    padding: 20px;
+  }
+  .edit-buttons {
+    flex-direction: column-reverse;
+  }
+  .edit-buttons button {
+    width: 100%;
+  }
 }
