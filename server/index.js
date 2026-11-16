@@ -133,7 +133,23 @@ app.get("/api/book/edit/:id", async (req,res) => {
         }       
 });
 
-//CALL TO POST BOOK EDIT UPDATES
+//CALL TO UPDATE BOOK
+app.put("/api/book/edit/:id", async (req, res) => {
+  try {
+    const { status, preview, tags, rating, total_pages } = req.body;
+    const result = await db.query(
+        "UPDATE books SET status = $1, preview = $2, rating = $3, total_pages = $4 WHERE id = $5",
+        [ status, preview,rating, total_pages, req.params.id]
+    );
+    for (const tagId of tags) {            
+            await db.query(
+                "INSERT INTO tag_book (book_id, tag_id) VALUES ($1, $2)",
+                [req.params.id, tagId]
+            );
+        }
+    res.json({ message: "Updated" });
+  } catch (e) { res.status(500).json({ error: "Server error" }); }
+});
 
 
 //CALL TO GET ALL TAGS
