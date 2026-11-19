@@ -30,17 +30,17 @@ function BookView() {
 
     if (!book) { return <p>Loading…</p>; }
 
-
+    // UPDATE QUICK PROGRESS
     function handleProgress(e) {
         e.preventDefault();
         fetch("http://localhost:3000/api/book/" + id, {
-            method: "POST",
+            method: "PUT",
             headers: {"Content-Type": "application/json"},
-            body: JSON.stringify(pages)
+            body: JSON.stringify({pages: pages})
         })
         .then((res)=> res.json())
         .then(() => {
-            return fetch("http://localhost:3000/api/book/" + id).then(r => r.json()).then(setPages);
+            navigate("/book/" + id);
         })
         .then(setWantUpdate(false))
         .catch((err)=> console.log(err));    

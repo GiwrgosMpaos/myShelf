@@ -45,6 +45,40 @@ function EditPage() {
         return <p className="loading-page">Loading…</p>;
     }
 
+    function handleChange(e) {
+        const {name, value} = e.target;
+        setBook(prBook => {
+            return {
+                ...prBook,
+                [name]:  value,
+            }
+        })
+    };
+
+    //UPDATE BOOK
+    function handleSubmit(e) {
+        e.preventDefault();
+        fetch("http://localhost:3000/api/book/edit/" + id, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                status: book.status,
+                preview: book.preview,
+                rating: book.rating,
+                total_pages: book.total_pages,
+                tags: user_tags
+            })
+        })
+        .then((res) => {
+            if (!res.ok) throw new Error("Save failed: " + res.status);
+            return res.json();
+        })
+        .then(() => {
+            navigate("/book/" + id);
+        })
+        .catch((err)=> console.log(err));
+    }
+
 
     return(<div className="page">
         <Header/>
@@ -67,11 +101,11 @@ function EditPage() {
             </div>
 
             {/*VIEW EDITABLE FORM*/}
-            <form className="edit-form">
+            <form className="edit-form" onSubmit={handleSubmit}>
                 <h3 className="edit-form-title">Your reading details</h3>
                 <div className="form-row">
                     <label className="edit-label" htmlFor="edit-select">Shelf</label>
-                    <select className="edit-select" name="status" id="edit-select" defaultValue={book.status}>
+                    <select className="edit-select" name="status" id="edit-select" defaultValue={book.status} onChange={handleChange}>
                         <option value="READING">Currently Reading</option>
                         <option value="UNREAD">Want to Read</option>
                         <option value="READ">Read</option>
@@ -79,7 +113,7 @@ function EditPage() {
                 </div>
                 <div className="form-row">
                     <label className="edit-label" htmlFor="edit-notes">Your preview</label>
-                    <textarea className="edit-notes" name="preview" id="edit-notes" rows="4" defaultValue={book.preview ?? ""}/>
+                    <textarea className="edit-notes" name="preview" id="edit-notes" rows="4" defaultValue={book.preview ?? ""} onChange={handleChange}/>
                 </div>
                 <div className="form-row">
                     <span className="edit-label">Tags</span>
@@ -121,11 +155,11 @@ function EditPage() {
                 <div className="form-row-split">
                     <div className="form-row">
                         <label className="edit-label" htmlFor="edit-rating">Rating (1–10)</label>
-                        <input className="edit-input" name="rating" type="number" id="edit-rating" min="1" max="10" defaultValue={book.rating ?? ""} />
+                        <input className="edit-input" name="rating" type="number" id="edit-rating" min="1" max="10" defaultValue={book.rating ?? ""} onChange={handleChange}/>
                     </div>
                     <div className="form-row">
                         <label className="edit-label" htmlFor="edit-pages">Total pages</label>
-                        <input className="edit-input" name="total_pages" type="number" id="edit-pages" min="1" defaultValue={book.total_pages ?? ""} />
+                        <input className="edit-input" name="total_pages" type="number" id="edit-pages" min="1" defaultValue={book.total_pages ?? ""} onChange={handleChange} />
                     </div>
                 </div>
                 <div className="edit-buttons">

@@ -133,22 +133,55 @@ app.get("/api/book/edit/:id", async (req,res) => {
         }       
 });
 
+//CALL TO UPDATE BOOK BUT THE QUICK UPDATE
+app.put("/api/book/:id", async (req, res) => {
+  try {
+    const {id} = req.params;
+    const { pages } = req.body;
+    const result = await db.query(
+        "UPDATE books SET pages_read = $1 WHERE id = $2",
+        [pages, id]
+    );
+    res.json({ message: "Updated Pages" });
+    }catch (e) { 
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
 //CALL TO UPDATE BOOK
 app.put("/api/book/edit/:id", async (req, res) => {
   try {
-    const { status, preview, tags, rating, total_pages } = req.body;
+    const {id} = req.params;
+    const { status, preview, tags = [], rating, total_pages } = req.body;
+    await db.query("BEGIN");
     const result = await db.query(
         "UPDATE books SET status = $1, preview = $2, rating = $3, total_pages = $4 WHERE id = $5",
-        [ status, preview,rating, total_pages, req.params.id]
+        [status, preview, rating || null, total_pages || null, id]
+    );
+
+    if (result.rowCount === 0) {
+      await db.query("ROLLBACK");
+      return res.status(404).json({ error: "Book not found" });
+    }
+
+    await db.query(
+        "DELETE FROM tag_book WHERE book_id = $1",
+        [id]
     );
     for (const tagId of tags) {            
             await db.query(
                 "INSERT INTO tag_book (book_id, tag_id) VALUES ($1, $2)",
-                [req.params.id, tagId]
+                [id, tagId]
             );
         }
+    await db.query("COMMIT");
     res.json({ message: "Updated" });
-  } catch (e) { res.status(500).json({ error: "Server error" }); }
+    }catch (e) { 
+        await db.query("ROLLBACK");
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
 });
 
 
