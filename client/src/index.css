@@ -1010,25 +1010,47 @@ body {
   border-top: 1px solid rgba(35, 32, 27, 0.1);
 }
 
-/* MOBILE */
-@media (max-width: 700px) {
-  .edit-block .book-top {
-    flex-direction: column;
-    align-items: center;
-  }
-  .edit-block .book-cover {
-    width: 200px;
-  }
-  .form-row-split {
-    grid-template-columns: 1fr;
-  }
-  .edit-form {
-    padding: 20px;
-  }
-  .edit-buttons {
-    flex-direction: column-reverse;
-  }
-  .edit-buttons button {
-    width: 100%;
-  }
+/* QUICK-UPDATE */
+.book-warning {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+
+.warning-block {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 14px 16px 14px 20px;
+  background: rgba(217, 103, 58, 0.08);   /* clay, very light */
+  border: 1px solid rgba(217, 103, 58, 0.25);
+  border-left: 4px solid var(--clay);
+  border-radius: 12px;
+  animation: warning-in 0.25s ease;
+}
+
+.warning-block .book-warning {
+  font-size: 0.85rem;
+  color: var(--clay-hover);
+}
+
+.status-change-button {
+  background: var(--clay);
+  color: var(--paper);
+  border: none;
+  padding: 0.55rem 1.4rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-button);
+  transition: background 0.15s ease, transform 0.1s ease;
 }

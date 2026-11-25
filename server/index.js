@@ -138,9 +138,10 @@ app.put("/api/book/:id", async (req, res) => {
   try {
     const {id} = req.params;
     const { pages } = req.body;
+    const { status } = req.body;
     const result = await db.query(
-        "UPDATE books SET pages_read = $1 WHERE id = $2",
-        [pages, id]
+        "UPDATE books SET pages_read = $1, status = $2 WHERE id = $3",
+        [pages, status, id]
     );
     res.json({ message: "Updated Pages" });
     }catch (e) { 

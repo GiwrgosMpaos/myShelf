@@ -34,9 +34,9 @@ function BookView() {
     function handleProgress(e) {
         e.preventDefault();
         fetch("http://localhost:3000/api/book/" + id, {
-            method: "PUT",
-            headers: {"Content-Type": "application/json"},
-            body: JSON.stringify({pages: pages})
+                method: "PUT",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({pages: pages})
         })
         .then((res)=> res.json())
         .then(() => {
@@ -62,6 +62,19 @@ function BookView() {
         setWantUpdate(prUpdate => !prUpdate);
     }
 
+    function handleStatusChange() {
+        fetch("http://localhost:3000/api/book/" + id, {
+                method: "PUT",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({status: "READ"})
+        })
+        .then((res)=> res.json())
+        .then(() => {
+            navigate("/book/" + id);
+        })
+        .catch((err)=> console.log(err)); 
+    }
+
     return (<div className="page">
         <Header/>
         <div className="book-content">
@@ -80,8 +93,14 @@ function BookView() {
             </div>
             <div className="book-bottom">
                 <p className="book-preview">{book.preview}</p>
-                {(book.status == "READING" && !wantUpdate) && 
-                <p className="book-warning">YOU CAN CLICK ON PAGES FOR A QUICK UPDATE</p>
+                {(book.status === "READING" && !wantUpdate) && (pages >= book.total_pages) ? (
+                    <div className="warning-block">
+                        <p className="book-warning">Would you like to mark this as finished?</p>
+                        <button type="button" className="status-change-button" onClick={handleStatusChange()}>Add to finished</button>
+                    </div>
+                ) : (
+                <p className="book-warning">YOU CAN CLICK ON PAGES FOR QUICK UPDATE</p>
+                )
                 }
                 <div className="book-user-details">
                     <h3 className="book-status">{book.status}</h3>
