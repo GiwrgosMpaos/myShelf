@@ -11,6 +11,9 @@ function BookView() {
     const [pages,setPages] = useState(null);
     const [wantUpdate,setWantUpdate] = useState(false);
     const [bookTags,setBookTags] = useState([]);
+    const [bookNotes,setBookNotes] = useState([]);
+    const [wantAddNote,setWantAddNote] = useState(false);
+    const [fullNotes, setFullNotes] = useState({ title: "", content: "", page: "" });
 
     useEffect(() => {
         if (!id) {
@@ -28,23 +31,41 @@ function BookView() {
         }, 
     [id]);
 
+    useEffect(() => {
+        if (!id) {
+            return;
+        } else {
+        fetch("http://localhost:3000/api/notes/" + id)
+            .then((res) => res.json())
+            .then((data) => {
+                setBookNotes(data);
+            })
+            .catch((err) => console.log(err));
+        }
+    }, [id]);
+
     if (!book) { return <p>Loading…</p>; }
 
+const showHints = book.status === "READING" && !wantUpdate;
+const bookRead = pages >= book.total_pages;
+
+
+
     // UPDATE QUICK PROGRESS
-    function handleProgress(e) {
-        e.preventDefault();
-        fetch("http://localhost:3000/api/book/" + id, {
-                method: "PUT",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({pages: pages})
-        })
-        .then((res)=> res.json())
-        .then(() => {
-            navigate("/book/" + id);
-        })
-        .then(setWantUpdate(false))
-        .catch((err)=> console.log(err));    
-    }
+function handleProgress(e) {
+    e.preventDefault();
+    fetch("http://localhost:3000/api/book/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ pages: pages })
+    })
+    .then((res) => res.json())
+    .then(() => {
+        setBook({ ...book, pages_read: pages });
+        setWantUpdate(false);
+    })
+    .catch((err) => console.log(err));
+}
 
     function handleDelete(id) {
         fetch("http://localhost:3000/api/book/" + id, 
@@ -63,17 +84,53 @@ function BookView() {
     }
 
     function handleStatusChange() {
-        fetch("http://localhost:3000/api/book/" + id, {
-                method: "PUT",
-                headers: {"Content-Type": "application/json"},
-                body: JSON.stringify({status: "READ"})
-        })
-        .then((res)=> res.json())
-        .then(() => {
-            navigate("/book/" + id);
-        })
-        .catch((err)=> console.log(err)); 
+    fetch("http://localhost:3000/api/book/" + id, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "READ" })
+    })
+    .then((res) => res.json())
+    .then(() => {
+        setBook({ ...book, status: "READ" });
+    })
+    .catch((err) => console.log(err));
+}
+
+    function handleNoteChange(e) {
+        const {name, value} = e.target;
+        setFullNotes(prNotes => {
+            return { ...prNotes, [name]: value };
+        });
     }
+
+    function handleNoteSubmit(e) {
+    e.preventDefault();
+    fetch("http://localhost:3000/api/notes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            title: fullNotes.title,
+            content: fullNotes.content,
+            page: fullNotes.page,
+            book_id: Number(id)
+        })
+    })
+    .then((res) => res.json())
+    .then((newNote) => {
+        setBookNotes((prev) => [...prev, newNote]);
+        setFullNotes({ title: "", content: "", page: "" });
+        setWantAddNote(false);
+    })
+    .catch((err) => console.log(err));
+}
+
+function handleDeleteNote(noteId) {
+    fetch("http://localhost:3000/api/notes/" + noteId, { method: "DELETE" })
+    .then(() => {
+        setBookNotes((prev) => prev.filter((n) => n.id !== noteId));
+    })
+    .catch((err) => console.log(err));
+}
 
     return (<div className="page">
         <Header/>
@@ -93,15 +150,18 @@ function BookView() {
             </div>
             <div className="book-bottom">
                 <p className="book-preview">{book.preview}</p>
-                {(book.status === "READING" && !wantUpdate) && (pages >= book.total_pages) ? (
-                    <div className="warning-block">
-                        <p className="book-warning">Would you like to mark this as finished?</p>
-                        <button type="button" className="status-change-button" onClick={handleStatusChange()}>Add to finished</button>
-                    </div>
-                ) : (
-                <p className="book-warning">YOU CAN CLICK ON PAGES FOR QUICK UPDATE</p>
-                )
-                }
+                {showHints && (
+    bookRead ? (
+        <div className="warning-block">
+            <p className="book-warning">Would you like to mark this as finished?</p>
+            <button type="button" className="status-change-button" onClick={handleStatusChange}>
+                Add to finished
+            </button>
+        </div>
+    ) : (
+        <p className="book-warning">You can click on pages for a quick update</p>
+    )
+)}
                 <div className="book-user-details">
                     <h3 className="book-status">{book.status}</h3>
                     <h3 className="book-rating">{book.rating} / 10</h3>
@@ -136,6 +196,52 @@ function BookView() {
                 <button className="delete-button" onClick={()=> { handleDelete(book.id)}}>Remove Book</button>
             </div>
         </div>
+        <div className="book-notes-list">
+    <h2>Comments & Notes</h2>
+    {bookNotes.length === 0 ? (
+        <p className="no-notes">No notes yet. Add some!</p>
+    ) : (
+        <div className="book-notes">
+            {bookNotes.map((note) => (
+                <div key={note.id} className="book-note">
+                    {note.title && <h3 className="note-title">{note.title}</h3>}
+                    <p className="note-content">{note.content}</p>
+                    {note.page && <p className="note-page">Page: {note.page}</p>}
+                    <button type="button" className="delete-note-button" onClick={() => handleDeleteNote(note.id)}>
+                        Delete
+                    </button>
+                </div>
+            ))}
+        </div>
+    )}
+
+    {!wantAddNote ? (
+        <button type="button" className="add-note-button" onClick={() => setWantAddNote(true)}>
+            Add Note
+        </button>
+    ) : (
+        <form className="add-note-form" onSubmit={handleNoteSubmit}>
+            <label className="label-note-title" htmlFor="note-title">Note Title</label>
+            <input className="note-title-input" type="text" id="note-title" name="title"
+                value={fullNotes.title} placeholder="Note Title" onChange={handleNoteChange} />
+
+            <label className="label-note-content" htmlFor="note-content">Note Content</label>
+            <textarea className="note-textarea" id="note-content" name="content"
+                value={fullNotes.content} placeholder="Write your note here..." onChange={handleNoteChange} required />
+
+            <label className="label-note-page" htmlFor="note-page">Page Number</label>
+            <input className="note-page-input" type="number" id="note-page" name="page" min="1"
+                value={fullNotes.page} placeholder="Page Number" onChange={handleNoteChange} />
+
+            <div className="note-form-buttons">
+                <button className="submit-note-button" type="submit">Save Note</button>
+                <button type="button" className="result-return-button" onClick={() => setWantAddNote(false)}>
+                    Cancel
+                </button>
+            </div>
+        </form>
+    )}
+</div>
     </div>);
 }
 

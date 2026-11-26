@@ -29,6 +29,7 @@ function EditPage() {
         }, 
     [id]);
 
+
     // RENDER ALL THE TAGS
     useEffect(() => {
     fetch("http://localhost:3000/api/tags")

@@ -136,18 +136,17 @@ app.get("/api/book/edit/:id", async (req,res) => {
 //CALL TO UPDATE BOOK BUT THE QUICK UPDATE
 app.put("/api/book/:id", async (req, res) => {
   try {
-    const {id} = req.params;
-    const { pages } = req.body;
-    const { status } = req.body;
-    const result = await db.query(
-        "UPDATE books SET pages_read = $1, status = $2 WHERE id = $3",
-        [pages, status, id]
+    const { id } = req.params;
+    const { pages, status } = req.body;
+    await db.query(
+        "UPDATE books SET pages_read = COALESCE($1, pages_read), status = COALESCE($2, status) WHERE id = $3",
+        [pages ?? null, status ?? null, id]
     );
-    res.json({ message: "Updated Pages" });
-    }catch (e) { 
-        console.log(e);
-        res.status(500).json({ error: "Server error" });
-    }
+    res.json({ message: "Updated" });
+  } catch (e) {
+    console.log(e);
+    res.status(500).json({ error: "Server error" });
+  }
 });
 
 //CALL TO UPDATE BOOK
@@ -185,6 +184,45 @@ app.put("/api/book/edit/:id", async (req, res) => {
     }
 });
 
+//GET NOTES FOR A BOOK
+app.get("/api/notes/:bookId", async (req, res) => {
+    try {
+        const { bookId } = req.params;
+        const result = await db.query("SELECT * FROM book_notes WHERE book_id = $1", [bookId]);
+        res.json(result.rows);
+    } catch (e) {
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
+//POST A NEW NOTE
+//POST A NEW NOTE
+app.post("/api/notes", async (req, res) => {
+    try {
+        const { book_id, title, content, page } = req.body;
+        const result = await db.query(
+            "INSERT INTO book_notes (book_id, title, content, page) VALUES ($1, $2, $3, $4) RETURNING *",
+            [book_id, title, content, page || null]
+        );
+        res.status(201).json(result.rows[0]);
+    } catch (e) {
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
+});
+
+// DELETE NOTES
+app.delete("/api/notes/:id", async (req, res) => {
+    try {
+        const { id } = req.params; 
+        await db.query("DELETE FROM book_notes WHERE id = $1", [id]);
+        res.json({ message: "Deleted" });
+    } catch (e) {
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
+});
 
 //CALL TO GET ALL TAGS
 app.get("/api/tags", (req,res)=> { 

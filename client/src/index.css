@@ -27,6 +27,8 @@ body {
     background-color: var(--paper);
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+
 .page {              
   display: flex;
   flex-direction: column;
@@ -1054,3 +1056,218 @@ body {
   box-shadow: var(--shadow-button);
   transition: background 0.15s ease, transform 0.1s ease;
 }
+
+.status-change-button:hover  { background: var(--clay-hover); }
+.status-change-button:active { transform: scale(0.97); }
+
+@keyframes warning-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* NOTES & COMMENTS */
+
+.book-notes-list {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.book-notes-list h2 {
+  font-size: 1.8em;
+  color: var(--ink);
+  margin: 0;
+  padding-top: 32px;
+  border-top: 1px solid rgba(35, 32, 27, 0.1);
+}
+
+/* EMPTY STATE */
+.no-notes {
+  margin: 0;
+  padding: 28px;
+  text-align: center;
+  font-style: italic;
+  color: rgba(35, 32, 27, 0.5);
+  border: 2px dashed rgba(35, 32, 27, 0.15);
+  border-radius: 12px;
+}
+
+/* NOTES GRID: as many columns as fit */
+.book-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* SINGLE NOTE CARD */
+.book-note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fffdf9;
+  border: 1px solid rgba(35, 32, 27, 0.1);
+  border-left: 4px solid var(--teal);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.book-note:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(35, 32, 27, 0.14);
+}
+
+.note-title {
+  margin: 0;
+  font-size: 1.15em;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.note-content {
+  margin: 0;
+  flex: 1;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;      /* keeps the line breaks you typed */
+  overflow-wrap: anywhere;    /* long words/links don't overflow */
+}
+
+.note-page {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(20, 125, 111, 0.1);
+  color: var(--teal);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.delete-note-button {
+  align-self: flex-end;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: rgba(35, 32, 27, 0.45);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.delete-note-button:hover {
+  color: var(--clay);
+  background: rgba(217, 103, 58, 0.1);
+}
+
+/* ADD NOTE BUTTON: dashed, like the add-tag card */
+.add-note-button {
+  align-self: flex-start;
+  background: transparent;
+  border: 2px dashed rgba(20, 125, 111, 0.4);
+  color: var(--teal);
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.add-note-button:hover {
+  background: rgba(20, 125, 111, 0.08);
+  border-color: var(--teal);
+}
+
+/* ADD NOTE FORM */
+.add-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fffdf9;
+  border: 1px solid rgba(35, 32, 27, 0.1);
+  border-radius: 16px;
+  padding: 28px;
+  box-shadow: var(--shadow-card);
+  animation: warning-in 0.25s ease;
+}
+
+.label-note-title,
+.label-note-content,
+.label-note-page {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(35, 32, 27, 0.65);
+  margin-top: 8px;
+}
+
+.note-title-input,
+.note-textarea,
+.note-page-input {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(35, 32, 27, 0.15);
+  border-radius: 10px;
+  background: #fffdf9;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.note-title-input:focus,
+.note-textarea:focus,
+.note-page-input:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(20, 125, 111, 0.15);
+}
+
+.note-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.6;
+}
+
+.note-page-input {
+  max-width: 180px;
+}
+
+.note-form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(35, 32, 27, 0.1);
+}
+
+.submit-note-button {
+  background: var(--teal);
+  color: var(--paper);
+  border: none;
+  padding: 0.7rem 1.8rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.submit-note-button:hover  { background: var(--teal-hover); }
+.submit-note-button:active { transform: scale(0.97); }
