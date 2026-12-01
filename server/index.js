@@ -28,26 +28,24 @@ const db = new Client({
 db.connect();
 
 //CALL TO GET ALL BOOKS
-app.get("/api/books", (req,res)=> { 
-    const {status} = req.query;
-    if (status === undefined || status === "") { //IF THERE IS NOT CONDITION
-        db.query("SELECT * FROM books", (err,result) => {
-            if (err) {
-                return res.status(500).json({ error: "Server Error" });
-            } else {
-                return res.json(result.rows);
-            }
-        });
-    } else { //FILTERING THE BOOKS
-        db.query("SELECT * FROM books WHERE status = $1", [status], (err,result) => {
-                if (err) {
-                    return res.status(500).json({ error: "Server Error" });
-                } else {
-                    return res.json(result.rows);
-                }
-            });
+app.get("/api/books", async (req,res)=> { 
+    try {
+    const {status, tag} = req.query;
+    let result;
+
+    if (tag) {
+        result = await db.query(`SELECT books.* FROM books
+            JOIN tag_book ON tag_book.book_id = books.id
+            JOIN tags ON tags.id = tag_book.tag_id
+            WHERE tags.tag_name = $1`, [tag]);
+    } else if (status) {
+        result = await db.query("SELECT * FROM books WHERE status = $1", [status]);
+    } else {
+        result = await db.query("SELECT * FROM books");
     }
-}); 
+    res.json(result.rows);
+    } catch (e) { res.status(500).json({ error: "Server error" }); }
+});
 
 //CALL WHEN SOMEONE SEARCHES
 app.get("/api/search", async (req, res) => {

@@ -5,6 +5,7 @@ function BookList(props) {
     const [finishedBooks, setFinishedBooks] = useState([]);
     const [readingBooks,setReadingBooks] = useState([]);
     const [unreadBooks,setUnreadBooks] = useState([]);
+    const [tagBooks, setTagBooks] = useState([]);
 
     useEffect(() => {
     fetch("http://localhost:3000/api/books?status=READ")
@@ -27,11 +28,30 @@ function BookList(props) {
             .catch((err) => console.log(err));
     }, []);
 
+    useEffect(() => {
+        fetch(`http://localhost:3000/api/books?tag=${props.con}`)
+            .then((res) => res.json())
+            .then((data) => {
+                setTagBooks(data);
+            })
+            .catch((err) => console.log(err));
+    }, [props.con]);
+
     return (
-        <div className="list-shelf">
+        <div className="list-shelf" style={{backgroundColor: props.color ? props.color : 
+                (props.con === "READING" ? "#147d6f" :
+                (props.con === "READ" ? "#1e3f66" : 
+                (props.con === "UNREAD" && "#d9673a")))
+            }}>
             <h2 className="shelf-title">{
-            (props.con === "READING" ) ? ("Currently Reading") : ((props.con === "READ") ? ("Finished") : ("Unread"))
+            (props.con === "READING" ) ? ("Currently Reading") : 
+            ((props.con === "READ") ? ("Finished") : 
+            (props.con === "UNREAD") ? ("Unread") : 
+            ("Tag: " + props.con))
             }</h2>
+            {!readingBooks.length && !finishedBooks.length && !unreadBooks.length && !tagBooks.length ? (
+                <p className="no-books">No books currently added</p>
+            ) : null}
             <div className="book-shelf">
                 {(props.con === "READING" ) ? 
                     readingBooks.map((b) => {
@@ -39,8 +59,11 @@ function BookList(props) {
                 }) : ((props.con === "READ") ?
                     finishedBooks.map((b) => {
                     return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
-                }) :
+                }) : (props.con === "UNREAD") ? 
                     unreadBooks.map((b) => {
+                    return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
+                }) : 
+                    tagBooks.map((b) => {
                     return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 })
             )}

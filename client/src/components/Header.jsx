@@ -25,9 +25,6 @@ function Header() {
                 <button className="header-button cat-button" onClick={()=>handleClick("tags")}>
                     Tags
                 </button>
-                <button className="header-button con-button" onClick={()=>handleClick("lists")}>
-                    Lists
-                </button>
             </div>
             <SearchBar onSearch={handleSearch}/>
         </div>

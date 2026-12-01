@@ -142,6 +142,12 @@ body {
 
 /* BOOK - LIST IN HOME STYLING */
 
+.list-shelf {
+  color: var(--paper);
+  border-radius: 18px;
+  padding: 20px 30px;
+}
+
 .small-book-image {
   box-shadow: var(--shadow-card);
   height: 150px;
