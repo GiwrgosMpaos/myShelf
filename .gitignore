@@ -1,3 +1,11 @@
+# Dependencies
 node_modules
+
+# Build output
+dist
+
+# Secrets
 .env
-distserver/db/myshelf.sql
+
+# Personal database dump (keep private)
+server/db/myshelf.sql
