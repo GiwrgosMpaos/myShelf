@@ -218,5 +218,4 @@ ALTER TABLE ONLY public.tag_book
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 7bcnLC4H0L4NIkRdXbbwn7jBRevUV1UEuL3kORTSu8u2Nmg7Eg3NOtdpOKiEUvW
 
