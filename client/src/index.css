@@ -125,28 +125,96 @@ body {
 }
 
 
-/* HOME LAYOUT STYLING */
+/* HOME PAGE */
 
 .home-card {
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    gap:30px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
+/* SHELF CARD: colour comes from the inline style */
+.list-shelf {
+  position: relative;
+  color: var(--paper);
+  border-radius: 20px;
+  padding: 26px 32px 30px;
+  box-shadow: var(--shadow-card);
+  /* soft light-to-dark sheen on top of any shelf colour */
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.10), rgba(0, 0, 0, 0.08));
+  overflow: hidden;
+}
+
+.shelf-title {
+  margin: 0 0 22px;
+  font-size: 1.6em;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.no-books {
+  margin: 0;
+  padding: 22px;
+  text-align: center;
+  font-style: italic;
+  color: rgba(250, 246, 239, 0.8);
+  border: 2px dashed rgba(250, 246, 239, 0.35);
+  border-radius: 12px;
+}
+
+/* ROW OF COVERS */
 .book-shelf {
   display: flex;
   flex-wrap: wrap;
-  gap: 30px;
+  align-items: flex-end;
+  gap: 24px;
 }
 
-/* BOOK - LIST IN HOME STYLING */
+.list-shelf .small-book-image {
+  height: 180px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
 
-.list-shelf {
+.list-shelf .small-book-image:hover {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* SEE MORE: a "ghost book" tile at the end of the row */
+.see-more {
+  height: 180px;
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px dashed rgba(250, 246, 239, 0.55);
+  border-radius: 8px;
   color: var(--paper);
-  border-radius: 18px;
-  padding: 20px 30px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
 }
+
+.see-more::after {
+  content: " →";
+  margin-left: 4px;
+}
+
+.see-more:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--paper);
+  transform: translateY(-4px);
+}
+
+/* SMALL BOOK */
 
 .small-book-image {
   box-shadow: var(--shadow-card);
@@ -175,6 +243,42 @@ body {
 .small-book-image:active {
   transform: translateY(-2px) scale(1.00);       /* presses back down on click */
   box-shadow: 0 4px 12px rgba(35, 32, 27, 0.15);
+}
+
+/* FULL LIST PAGE (See More) */
+.full-list {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 30px 64px;
+}
+
+.full-list h1 {
+  margin: 0 0 28px;
+  font-size: 2.2em;
+  color: var(--ink);
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 28px 24px;
+}
+
+.book-list .small-book-card {
+  width: 100%;
+}
+
+.book-list .small-book-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.full-list .no-books {
+  color: rgba(35, 32, 27, 0.5);
+  border-color: rgba(35, 32, 27, 0.15);
 }
 
 

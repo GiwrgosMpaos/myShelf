@@ -1,11 +1,14 @@
 import {useEffect, useState} from 'react';
 import Book from "./Book";
+import {useNavigate} from "react-router-dom";
 
 function BookList(props) {
     const [finishedBooks, setFinishedBooks] = useState([]);
     const [readingBooks,setReadingBooks] = useState([]);
     const [unreadBooks,setUnreadBooks] = useState([]);
     const [tagBooks, setTagBooks] = useState([]);
+
+    const navigate = useNavigate();
 
     useEffect(() => {
     fetch("http://localhost:3000/api/books?status=READ")
@@ -37,6 +40,24 @@ function BookList(props) {
             .catch((err) => console.log(err));
     }, [props.con]);
 
+    function handleRedirectToList() {
+        if (props.con === "READING" ) {
+            navigate("/list?status=READING");
+        } else if (props.con === "READ") {
+            navigate("/list?status=READ");
+        } else if (props.con === "UNREAD") {
+            navigate("/list?status=UNREAD");
+        } else {
+            navigate(`/list?tag=${encodeURIComponent(props.con)}`);
+        }
+    }
+
+    const shelfBooks =
+    props.con === "READING" ? readingBooks :
+    props.con === "READ"    ? finishedBooks :
+    props.con === "UNREAD"  ? unreadBooks :
+    tagBooks;
+
     return (
         <div className="list-shelf" style={{backgroundColor: props.color ? props.color : 
                 (props.con === "READING" ? "#147d6f" :
@@ -49,24 +70,32 @@ function BookList(props) {
             (props.con === "UNREAD") ? ("Unread") : 
             ("Tag: " + props.con))
             }</h2>
-            {!readingBooks.length && !finishedBooks.length && !unreadBooks.length && !tagBooks.length ? (
-                <p className="no-books">No books currently added</p>
-            ) : null}
+            {(
+            (props.con === "READING" && !readingBooks.length) ||
+            (props.con === "READ" && !finishedBooks.length) || 
+            (props.con === "UNREAD" && !unreadBooks.length) ||
+            (!["READING", "READ", "UNREAD"].includes(props.con) 
+            && !tagBooks.length)) 
+            && <p className="no-books">No books in this category</p>
+            }
             <div className="book-shelf">
                 {(props.con === "READING" ) ? 
-                    readingBooks.map((b) => {
+                    readingBooks.slice(0,5).map((b) => {
                     return(<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 }) : ((props.con === "READ") ?
-                    finishedBooks.map((b) => {
+                    finishedBooks.slice(0,5).map((b) => {
                     return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 }) : (props.con === "UNREAD") ? 
-                    unreadBooks.map((b) => {
+                    unreadBooks.slice(0,5).map((b) => {
                     return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 }) : 
-                    tagBooks.map((b) => {
+                    tagBooks.slice(0,5).map((b) => {
                     return (<Book key={b.id} id={b.id} cover={b.cover_url}/>)
                 })
-            )}
+                )}
+                {shelfBooks.length > 5 && (
+                    <button className="see-more" onClick={handleRedirectToList}>See More</button>
+                )}
             </div>
         </div>
     );

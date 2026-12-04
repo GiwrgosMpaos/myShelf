@@ -254,6 +254,15 @@ app.delete("/api/tags/:id", async (req, res) => {
   } catch (e) { res.status(500).json({ error: "Server error" }); }
 });
 
+app.get("/api/list/tags", async (req, res) => {
+    try {
+        const result = await db.query("SELECT books.* FROM tag_book JOIN books ON tag_book.book_id = books.id JOIN tags ON tag_book.tag_id = tags.id WHERE tags.tag_name = $1", [req.query.tag]);
+        res.json(result.rows);
+    } catch (e) {
+        console.log(e);
+        res.status(500).json({ error: "Server error" });
+    }
+});
 
 app.listen(PORT, () => { 
     console.log(`Server is running on port ${PORT}`);
