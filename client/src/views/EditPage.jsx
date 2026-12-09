@@ -35,7 +35,6 @@ function EditPage() {
     fetch("http://localhost:3000/api/tags")
             .then((res) => res.json())
             .then((data) => {
-                console.log("tags:", data);
                 setTags(data);
             })
             .catch((err) => console.log(err));

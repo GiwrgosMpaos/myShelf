@@ -1,7 +1,6 @@
 import Header from "../components/Header";
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 function BookView() {
     //Contants to render the book details
