@@ -33,6 +33,11 @@ function Result() {
         fetch("http://localhost:3000/api/search?title=" + title)
             .then((res) => res.json())
             .then((data) => {
+                // BOOK ALREADY ON MYSHELF -> SHOW ITS VIEW PAGE INSTEAD
+                if (data.existingId) {
+                    navigate("/book/" + data.existingId, { replace: true });
+                    return;
+                }
                 if (data.book) {
                     setBookResult(data.book);
                     setBookDescription(data.description);

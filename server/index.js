@@ -52,6 +52,14 @@ app.get("/api/search", async (req, res) => {
     const searchRes = await axios.get(bookUrl + "?title=" + title);
     if (searchRes.data.docs.length >= 1) {
         const book = searchRes.data.docs[0];
+        // CHECK IF THE BOOK IS ALREADY ON MYSHELF
+        const existing = await db.query(
+            "SELECT id FROM books WHERE LOWER(title) = LOWER($1) AND LOWER(author_name) IS NOT DISTINCT FROM LOWER($2) LIMIT 1",
+            [book.title, book.author_name?.[0] ?? null]
+        );
+        if (existing.rows.length > 0) {
+            return res.json({ book: book, existingId: existing.rows[0].id });
+        }
         const worksRes = await axios.get(bookDescription + book.key + descUrl);
         console.log(worksRes.data);
         if (typeof worksRes.data.description === 'string') {
@@ -73,6 +81,14 @@ app.get("/api/search", async (req, res) => {
 app.post("/api/books", async (req,res) => {
     try {
         const {title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read, tags} = req.body;
+        // DON'T ADD THE SAME BOOK TWICE
+        const existing = await db.query(
+            "SELECT id FROM books WHERE LOWER(title) = LOWER($1) AND LOWER(author_name) IS NOT DISTINCT FROM LOWER($2) LIMIT 1",
+            [title, author_name ?? null]
+        );
+        if (existing.rows.length > 0) {
+            return res.status(409).json({ error: "Book already on myShelf", existingId: existing.rows[0].id });
+        }
         const result = await db.query(
         "INSERT INTO books (title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id",
         [title, cover_url, description, author_name, year_released, status, preview, rating, total_pages, pages_read ]);
